@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<h1>Add Author</h1>
+
+<div>
+  <form action="/addAuthor" method="POST">
+    <div>
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName" />
+    </div>
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" name="lastName" />
+    </div>
+    <div>
+      <span>Sex</span>
+      <div>
+        <label><input type="radio" name="sex" value="F" /> Female</label>
+        <label><input type="radio" name="sex" value="M" /> Male</label>
+      </div>
+    </div>
+    <div>
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" />
+    </div>
+    <div>
+      <label for="dod">Date of Death</label>
+      <input type="date" id="dod" name="dod" />
+    </div>
+    <div>
+      <label for="biography">Biography</label>
+      <textarea id="biography" name="biography" rows="5"></textarea>
+    </div>
+    <div>
+      <label for="pictureUrl">Picture URL</label>
+      <textarea id="pictureUrl" name="pictureUrl" rows="2"></textarea>
+    </div>
+    <button type="submit">Add Author</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

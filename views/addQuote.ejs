@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<h1>Add Quote</h1>
+
+<div>
+  <form id="quoteForm" action="/addQuote" method="POST">
+    <div>
+      <label for="quote">Quote</label>
+      <textarea id="quote" name="quote" rows="4"></textarea>
+    </div>
+    <div>
+      <label for="authorId">Author</label>
+      <select name="authorId" id="authorId">
+        <% authors.forEach(author=>{ %>
+        <option value="<%= author.authorId %>">
+          <%= author.firstName %> <%= author.lastName %>
+        </option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="category">Category</label>
+      <select name="category" id="category">
+        <% categories.forEach(category=>{ %>
+        <option value="<%= category.category %>">
+          <%= category.category %>
+        </option>
+        <% }) %>
+      </select>
+    </div>
+    <button type="submit">Add Quote</button>
+  </form>
+</div>
+<div>
+  <div id="warning">
+    <p><strong>Warning:</strong> Quote must be longer than 5 characters</p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

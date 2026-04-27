@@ -1,0 +1,10 @@
+<%- include('partials/head') %> 
+<%- include('partials/nav') %>
+<% rows.forEach(row => { %>
+<div class="card">
+  <a href="/updateAuthor?authorId=<%= row.authorId %>">Update</a>
+  <a href="/deleteAuthor?authorId=<%= row.authorId %>">Delete</a>
+  <%= row.firstName %> <%= row.lastName %><br />
+</div>
+<% }) %>
+<%- include('partials/footer') %>

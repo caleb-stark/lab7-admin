@@ -1,0 +1,45 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<h1>Add Quote</h1>
+
+<div>
+  <form id="quoteForm" action="/updateQuote" method="POST">
+    <div>
+      <label for="quote">Quote</label>
+      <textarea id="quote" name="quote" rows="4"><%= rows[0].quote %></textarea>
+    </div>
+    <div>
+      <label for="authorId">Author</label>
+      <select name="authorId" id="authorId">
+        <% authors.forEach(author=>{ %>
+          <option value="<%= author.authorId %>" <%= rows[0].authorId===author.authorId?"selected":"" %>>
+            <%= author.firstName %> <%= author.lastName %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="category">Category</label>
+      <select name="category" id="category">
+        <% categories.forEach(category=>{ %>
+            <option value="<%= category.category %>" <%= rows[0].category===category.category?"selected":"" %>>
+              <%= category.category %>
+            </option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="likes">Lieks</label>
+      <input type="number" id="likes" name="likes" value="<%= rows[0].likes %>"/>
+    </div>
+    <button type="submit">Update Quote</button>
+  </form>
+</div>
+<!-- <div>
+  <div id="warning">
+    <p><strong>Warning:</strong> Quote must be longer than 5 characters</p>
+  </div>
+</div> -->
+
+<%- include('partials/footer') %>
